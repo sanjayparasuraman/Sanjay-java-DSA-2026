@@ -1,0 +1,33 @@
+class Solution {
+    public boolean isValidSudoku(char[][] board) {
+        HashSet<Character>[] rows = new HashSet[9];
+        HashSet<Character>[] columns = new HashSet[9];
+        HashSet<Character>[] boxes = new HashSet[9];
+
+        for(int i = 0 ; i < 9 ; i++){
+            rows[i] = new HashSet<>();
+            columns[i] = new HashSet<>();
+            boxes[i] = new HashSet<>();
+        }
+
+        for(int i = 0; i < board.length; i++){
+            
+            for(int j =0 ; j < board[i].length ; j++){
+                char c = board[i][j];
+                if(c == '.') continue ;
+                int b = (i / 3) * 3 + (j /3);
+                if(rows[i].contains(c) || columns[j].contains(c) || boxes[b].contains(c)){
+                    return false;
+                }
+                else{
+                    rows[i].add(c);
+                    columns[j].add(c);
+                    boxes[b].add(c);
+                }
+
+            }
+        }
+        return true;
+        
+    }
+}
